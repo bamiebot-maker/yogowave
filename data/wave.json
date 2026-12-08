@@ -1,0 +1,20 @@
+{
+  "status": "research_pending",
+  "preferences": {
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "React"
+    ],
+    "maxDifficulty": "medium",
+    "dailyCap": 25,
+    "mode": "semi_auto"
+  },
+  "researchNotes": "",
+  "endpoints": {
+    "issuesUrl": "",
+    "applyUrl": ""
+  },
+  "queuedIssues": []
+}

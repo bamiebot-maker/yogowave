@@ -1,0 +1,45 @@
+{
+  "campaign": {
+    "title": "20-Day Consistency Challenge",
+    "topic": "",
+    "createdAt": null
+  },
+  "posts": [],
+  "logs": [
+    {
+      "id": "tick-1796565700043",
+      "timestamp": "2026-12-06T14:01:40.043Z",
+      "type": "scheduler_dry_run",
+      "dueCount": 0,
+      "message": "No scheduled posts due at this time."
+    },
+    {
+      "id": "tick-1796566243781",
+      "timestamp": "2026-12-06T14:10:43.781Z",
+      "type": "scheduler_dry_run",
+      "dueCount": 0,
+      "message": "No scheduled posts due at this time."
+    },
+    {
+      "id": "pub-1796566314977",
+      "timestamp": "2026-12-06T14:11:54.977Z",
+      "type": "post_dry_run",
+      "postId": "post-mxbx72g4-r3tx",
+      "message": "[Dry Run] Day 1 \"LEtsgo\" -> partial (2 ok, 2 failed)"
+    },
+    {
+      "id": "tick-1796568409964",
+      "timestamp": "2026-12-06T14:46:49.964Z",
+      "type": "scheduler_dry_run",
+      "dueCount": 0,
+      "message": "No scheduled posts due at this time."
+    },
+    {
+      "id": "tick-1796568861545",
+      "timestamp": "2026-12-06T14:54:21.545Z",
+      "type": "scheduler_dry_run",
+      "dueCount": 2,
+      "message": "Processed 2 due post(s) (dry-run)."
+    }
+  ]
+}

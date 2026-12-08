@@ -1,0 +1,21 @@
+{
+  "name": "yogowave-bot",
+  "version": "1.0.0",
+  "description": "Single-app AI automation suite: 20-day Social Media Auto-Poster (X, FB, IG, YouTube) + Drips Wave Bot scaffold",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "run:due": "node src/runner.js",
+    "run:dry": "node src/runner.js --dry-run",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "googleapis": "^144.0.0",
+    "multer": "^2.5.0",
+    "twitter-api-v2": "^1.19.0"
+  }
+}

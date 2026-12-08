@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YogoWave AI — Social Poster, Connections & Wave Hunter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Dark Left Sidebar (EchoAI Style) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true"></span>
+          <span class="brand-name">YogoWave</span>
+        </div>
+        <button class="icon-ghost" id="toggleSidebarBtn" title="Collapse sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <line x1="9" y1="4" x2="9" y2="20" />
+          </svg>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="newPostFocusBtn">
+        <span class="new-chat-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span>New post / test</span>
+        </span>
+        <span class="kbd-group"><kbd>⌘</kbd><kbd>N</kbd></span>
+      </button>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="social-studio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <path d="M8 12h8M12 8v8" />
+          </svg>
+          <span>Social Studio</span>
+        </button>
+        <button class="nav-item" data-view="connections">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>Connections</span>
+          <span class="nav-count" id="sidebarConnCount">0/7</span>
+        </button>
+        <button class="nav-item" data-view="queue">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Post Queue</span>
+          <span class="nav-count" id="sidebarQueueCount">0</span>
+        </button>
+        <button class="nav-item" data-view="wave-hunter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Wave Hunter</span>
+          <span class="nav-pill">Phase 2</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">Quick Jump</div>
+      <div class="recent-list">
+        <button class="recent-item" data-view="connections">Connect Social & GitHub</button>
+        <button class="recent-item" data-view="queue">Scheduled Queue & Videos</button>
+        <button class="recent-item" data-view="wave-hunter">Drips Wave Notes</button>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <!-- Bottom Status Card -->
+      <div class="status-card">
+        <div class="status-card-title" id="sidebarCardTitle">Ready to Dispatch</div>
+        <div class="status-card-desc" id="sidebarCardDesc">
+          Connect your accounts, test a live post, or run due scheduled posts.
+        </div>
+        <button class="lime-cta-btn" id="runSchedulerBtn">
+          <span>↗ Run Due Posts</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="footer-link" data-view="connections">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Account Setup</span>
+        </button>
+        <button class="footer-link" id="openGithubModalBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>GitHub Offline Guide</span>
+        </button>
+        <button class="footer-link" id="openLogsModalBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          <span>Activity Logs</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Rounded White Canvas -->
+    <main class="main-canvas">
+      <header class="canvas-header">
+        <div class="header-left-group">
+          <!-- Always-accessible sidebar toggle button so collapsed sidebar can always reopen -->
+          <button class="header-icon-btn" id="reopenSidebarBtn" title="Show / Toggle sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <line x1="9" y1="4" x2="9" y2="20" />
+            </svg>
+          </button>
+          <div class="mode-switcher">
+            <select id="featureSwitcher" class="mode-select" aria-label="Select Bot Feature">
+              <option value="social-studio">Social Poster 1.0 (FB · IG · X · YT)</option>
+              <option value="connections">Connections & Account Setup</option>
+              <option value="queue">Scheduled Queue Manager</option>
+              <option value="wave-hunter">Wave Hunter 1.0 (Phase 2)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <label class="dryrun-toggle" id="dryRunLabel" title="Uncheck to publish LIVE to your connected social accounts">
+            <input type="checkbox" id="dryRunToggle" checked />
+            <span class="dryrun-dot"></span>
+            <span id="dryRunText">Dry Run (Safe)</span>
+          </label>
+          <button class="header-icon-btn" id="exportQueueBtn" title="Export posts.json">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+              <polyline points="16 6 12 2 8 6" />
+              <line x1="12" y1="2" x2="12" y2="15" />
+            </svg>
+          </button>
+          <button class="header-icon-btn" id="refreshAllBtn" title="Refresh state">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+          </button>
+          <button class="avatar-badge" id="avatarConnectionsBtn" title="Open Connections">YW</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: SOCIAL STUDIO (Quick Live Post + Multi-Day Generator) -->
+      <section class="view-section active" id="view-social-studio">
+        <div id="setupBanner" class="setup-banner" style="display:none;">
+          <div>
+            <strong>No social media accounts connected yet.</strong>
+            <span>Connect X, Facebook, Instagram, or YouTube to publish live posts.</span>
+          </div>
+          <button class="tiny-btn lime" data-view="connections">Connect Accounts →</button>
+        </div>
+
+        <div class="hero-block">
+          <h1 class="hero-title">Hello, Creator</h1>
+          <p class="hero-subtitle-big">Let's publish and automate everywhere.</p>
+          <p class="hero-caption">Test a live post right now or generate a multi-day schedule with video support.</p>
+
+          <!-- Mode Tabs inside Composer -->
+          <div class="composer-tabs">
+            <button class="comp-tab active" data-composer-mode="quick">Quick Post / Live Test</button>
+            <button class="comp-tab" data-composer-mode="campaign">Multi-Day AI Planner</button>
+          </div>
+
+          <!-- QUICK POST / LIVE TEST COMPOSER -->
+          <div class="composer-box" id="composerQuickBox">
+            <input type="text" id="quickTitleInput" class="composer-title-input" placeholder="Post / YouTube Video Title (optional for X/FB)..." />
+            <textarea
+              id="quickTextInput"
+              rows="3"
+              placeholder="Write your test post caption here... (e.g. Testing my automated Node.js social poster!)"
+            ></textarea>
+
+            <div class="quick-media-strip" id="quickMediaPreview" style="display:none;"></div>
+
+            <div class="composer-toolbar">
+              <div class="composer-left">
+                <label class="plus-btn" title="Attach video (.mp4/.mov) or image">
+                  <input type="file" id="quickMediaFile" accept="video/*,image/*" hidden />
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </label>
+                <div class="platform-pills" id="quickPlatforms">
+                  <label class="plat-pill"><input type="checkbox" value="x" checked /><span>X</span></label>
+                  <label class="plat-pill"><input type="checkbox" value="facebook" /><span>FB</span></label>
+                  <label class="plat-pill"><input type="checkbox" value="instagram" /><span>IG</span></label>
+                  <label class="plat-pill"><input type="checkbox" value="youtube" /><span>YT</span></label>
+                </div>
+                <input type="url" id="quickPublicUrl" class="mini-url" placeholder="Public media URL (for IG / remote video)..." />
+              </div>
+
+              <div class="composer-right">
+                <button class="wave-btn" id="quickScheduleBtn" title="Save to queue for later">Schedule</button>
+                <button class="btn-primary-dark" id="quickPublishNowBtn" title="Publish immediately (respects Dry Run toggle)">
+                  ↗ Publish Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MULTI-DAY PLANNER COMPOSER -->
+          <div class="composer-box" id="composerCampaignBox" style="display:none;">
+            <textarea
+              id="topicInput"
+              rows="2"
+              placeholder="Describe your challenge or campaign topic (e.g. 7 days sharing my dev journey & short demos)..."
+            ></textarea>
+
+            <div class="composer-toolbar">
+              <div class="composer-left">
+                <button class="plus-btn" id="openNewPostModalBtn" title="Add custom post with video">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                </button>
+                <div class="platform-pills" id="composerPlatforms">
+                  <label class="plat-pill"><input type="checkbox" value="x" checked /><span>X</span></label>
+                  <label class="plat-pill"><input type="checkbox" value="facebook" checked /><span>FB</span></label>
+                  <label class="plat-pill"><input type="checkbox" value="instagram" /><span>IG</span></label>
+                  <label class="plat-pill"><input type="checkbox" value="youtube" /><span>YT</span></label>
+                </div>
+                <select id="daysCountSelect" class="mini-select" title="Number of days">
+                  <option value="3">3 Days</option>
+                  <option value="7">7 Days</option>
+                  <option value="14">14 Days</option>
+                  <option value="20" selected>20 Days</option>
+                  <option value="30">30 Days</option>
+                </select>
+                <input type="datetime-local" id="startDateInput" class="mini-date" title="Day 1 publish date/time" />
+              </div>
+
+              <div class="composer-right">
+                <button class="wave-btn" id="generateTemplateBtn">Template</button>
+                <button class="send-btn" id="generatePlanBtn" title="Generate plan (uses Gemini if connected)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="12" y1="19" x2="12" y2="5" />
+                    <polyline points="5 12 12 5 19 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Publish Result Box -->
+          <div id="liveResultBox" class="live-result-box" style="display:none;"></div>
+
+          <!-- 3 Feature Cards with Neon Lime Badges -->
+          <div class="feature-cards-grid">
+            <button class="feature-card" data-view="connections">
+              <div class="lime-icon-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </div>
+              <h3>Connect Accounts</h3>
+              <p>Link & verify X, Facebook, Instagram, YouTube, GitHub, Gemini AI & Drips.</p>
+            </button>
+
+            <button class="feature-card" id="cardAddVideo">
+              <div class="lime-icon-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="14" rx="2" />
+                  <polygon points="10 8 15 11 10 14 10 8" fill="currentColor" />
+                </svg>
+              </div>
+              <h3>Video & Queue Studio</h3>
+              <p>Upload MP4 videos/Shorts or images, edit schedules, and dispatch posts offline.</p>
+            </button>
+
+            <button class="feature-card" data-view="wave-hunter">
+              <div class="lime-icon-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <h3>Drips Wave Bot</h3>
+              <p>Phase 2 workspace: configure your skills, difficulty cap, and Drips research notes.</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="inline-queue-preview" id="inlineQueuePreview"></div>
+      </section>
+
+      <!-- VIEW 2: CONNECTIONS & ACCOUNT SETUP -->
+      <section class="view-section" id="view-connections">
+        <div class="section-topbar">
+          <div>
+            <h2>Connected Accounts & API Setup</h2>
+            <p class="muted-text">Credentials are saved locally in <code>.env</code> and tested live against each platform API.</p>
+          </div>
+          <button class="btn-secondary" id="verifyAllBtn">Verify All Configured</button>
+        </div>
+        <div class="connections-grid" id="connectionsGrid"></div>
+      </section>
+
+      <!-- VIEW 3: FULL QUEUE -->
+      <section class="view-section" id="view-queue">
+        <div class="section-topbar">
+          <div>
+            <h2>Scheduled Post Queue</h2>
+            <p class="muted-text" id="queueSummaryText">Manage captions, video uploads, schedules, and run live or dry-run tests.</p>
+          </div>
+          <div class="section-actions">
+            <button class="btn-secondary" id="queueAddPostBtn">+ Add Video / Post</button>
+            <button class="btn-primary-dark" id="queueRunDueBtn">Run Due Posts</button>
+          </div>
+        </div>
+        <div class="queue-list" id="queueList"></div>
+      </section>
+
+      <!-- VIEW 4: FEATURE 1 — DRIPS WAVE HUNTER SCAFFOLD -->
+      <section class="view-section" id="view-wave-hunter">
+        <div class="section-topbar">
+          <div>
+            <h2>Drips Wave Hunter <span class="badge-soon">Phase 2</span></h2>
+            <p class="muted-text">Connect your Drips & GitHub accounts in Connections, then store your Wave issue research here.</p>
+          </div>
+          <button class="btn-primary-dark" id="saveWaveConfigBtn">Save Wave Config</button>
+        </div>
+
+        <div class="wave-pipeline">
+          <div class="pipe-step"><span>1</span> Watch New Wave Issues</div>
+          <div class="pipe-step"><span>2</span> Filter Difficulty & Stack</div>
+          <div class="pipe-step"><span>3</span> AI Draft Application</div>
+          <div class="pipe-step"><span>4</span> Paced Apply & Track</div>
+        </div>
+
+        <div class="wave-grid">
+          <div class="panel-card">
+            <h3>Target Preferences</h3>
+            <label class="field-label">Skills / Languages (comma separated)</label>
+            <input type="text" id="waveSkillsInput" class="text-input" placeholder="JavaScript, TypeScript, Node.js, React" />
+
+            <label class="field-label">Max Difficulty</label>
+            <select id="waveDifficultySelect" class="text-input">
+              <option value="easy">Easy / Good First Issue</option>
+              <option value="medium">Medium</option>
+              <option value="any">Any (skip extreme/infra)</option>
+            </select>
+
+            <label class="field-label">Daily Application Cap</label>
+            <input type="number" id="waveDailyCapInput" class="text-input" min="1" max="200" value="25" />
+          </div>
+
+          <div class="panel-card">
+            <h3>Drips Research & Endpoints</h3>
+            <label class="field-label">Wave Issues Endpoint / URL</label>
+            <input type="text" id="waveIssuesUrlInput" class="text-input" placeholder="Paste API / GraphQL / page URL from your research..." />
+
+            <label class="field-label">Application Submit Endpoint / Flow</label>
+            <input type="text" id="waveApplyUrlInput" class="text-input" placeholder="Paste apply endpoint or form notes..." />
+
+            <label class="field-label">Research Notes</label>
+            <textarea id="waveNotesInput" class="text-input" rows="4" placeholder="Note auth method, rate limits, CAPTCHA checks, and form fields found..."></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: Add / Edit Post + Video Upload -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="postModalTitle">Edit Scheduled Post</h3>
+        <button class="icon-close" data-close-modal="postModal">✕</button>
+      </div>
+      <form id="postForm" class="modal-body">
+        <input type="hidden" id="editPostId" />
+        <div class="form-row-2">
+          <div>
+            <label class="field-label">Day / Order #</label>
+            <input type="number" id="editDay" class="text-input" min="1" required />
+          </div>
+          <div>
+            <label class="field-label">Scheduled Date & Time</label>
+            <input type="datetime-local" id="editScheduledAt" class="text-input" required />
+          </div>
+        </div>
+
+        <label class="field-label">Title (also used as YouTube Video Title)</label>
+        <input type="text" id="editTitle" class="text-input" maxlength="100" required />
+
+        <label class="field-label">Caption / Post Text</label>
+        <textarea id="editText" class="text-input" rows="3" required></textarea>
+
+        <label class="field-label">Short Video Script / Notes</label>
+        <textarea id="editVideoScript" class="text-input" rows="2"></textarea>
+
+        <label class="field-label">Hashtags (comma separated)</label>
+        <input type="text" id="editHashtags" class="text-input" placeholder="#buildinpublic, #coding" />
+
+        <label class="field-label">Target Platforms</label>
+        <div class="platform-pills" id="editPlatforms">
+          <label class="plat-pill"><input type="checkbox" value="x" /><span>X</span></label>
+          <label class="plat-pill"><input type="checkbox" value="facebook" /><span>Facebook</span></label>
+          <label class="plat-pill"><input type="checkbox" value="instagram" /><span>Instagram</span></label>
+          <label class="plat-pill"><input type="checkbox" value="youtube" /><span>YouTube</span></label>
+        </div>
+
+        <div class="media-upload-box">
+          <label class="field-label">Attach Video (.mp4/.mov) or Image</label>
+          <div class="form-row-2">
+            <input type="file" id="mediaFileInput" accept="video/*,image/*" class="file-input" />
+            <select id="editYoutubePrivacy" class="text-input">
+              <option value="private">YouTube: Private (Safest)</option>
+              <option value="unlisted">YouTube: Unlisted</option>
+              <option value="public">YouTube: Public</option>
+            </select>
+          </div>
+          <label class="field-label">Public Media URL (Required for Instagram Graph API)</label>
+          <input type="url" id="editPublicUrl" class="text-input" placeholder="https://your-cdn-or-raw-github-url/day1.mp4" />
+          <div class="media-status" id="editMediaStatus">No media attached</div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="postModal">Cancel</button>
+          <button type="submit" class="btn-primary-dark">Save Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Info / GitHub Guide / Logs -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Details</h3>
+        <button class="icon-close" data-close-modal="infoModal">✕</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
